@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تجربة تنبيه السيارة</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0e1014;
+      color: #f3f5f8;
+      margin: 0;
+      padding: 18px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      align-items: center;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #171a21;
+      border: 1px solid #2a303c;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 6px; font-size: 20px; }
+    .sub { margin: 0 0 18px; color: #9ca6b5; font-size: 13.5px; line-height: 1.5; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .chip {
+      background: #202530;
+      color: #eef2f7;
+      border: 1px solid #323947;
+      border-radius: 12px;
+      padding: 12px 10px;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: right;
+    }
+    .chip.active {
+      border-color: #3b82f6;
+      background: rgba(59, 130, 246, 0.2);
+    }
+    textarea {
+      width: 100%;
+      min-height: 85px;
+      background: #101318;
+      color: #fff;
+      border: 1px solid #2b313e;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      resize: vertical;
+      margin-bottom: 12px;
+    }
+    .loc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #1d222c;
+      border: 1px solid #2d3442;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .loc-btn {
+      background: #2b3342;
+      color: #fff;
+      border: 1px solid #3d475c;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn-primary {
+      width: 100%;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .btn-wa {
+      width: 100%;
+      background: #15803d;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .status {
+      margin-top: 12px;
+      font-size: 13px;
+      min-height: 20px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">نسخة تجريبية • خصوصية واختبار سريع</span>
+    <h1>تنبيه بخصوص السيارة</h1>
+    <p class="sub">اختر سبب التواصل أو اكتب رسالة وجرب الإرسال عبر تليجرام (مجهول) أو واتساب مباشر.</p>
+
+    <div class="grid">
+      <button type="button" class="chip" data-msg="السيارة متوقفة في مكان يعيق الحركة">🚗 قافل الطريق</button>
+      <button type="button" class="chip" data-msg="أنوار السيارة أو الفلاشر ما زالت تعمل">💡 النور شغال</button>
+      <button type="button" class="chip" data-msg="الزجاج أو أحد الأبواب مفتوح">🪟 زجاج/باب مفتوح</button>
+      <button type="button" class="chip" data-msg="يوجد ملاحظة أو احتكاك بسيط بخصوص السيارة">⚠️ ملاحظة طارئة</button>
+    </div>
+
+    <textarea id="note" maxlength="250" placeholder="اكتب رسالتك هنا (اختياري)..."></textarea>
+
+    <div class="loc-row">
+      <span id="locStatus">الموقع الجغرافي: غير مرفق</span>
+      <button type="button" class="loc-btn" id="locBtn">إرفاق الموقع</button>
+    </div>
+
+    <button type="button" class="btn-primary" id="sendTgBtn">إرسال إشعار فوري (تليجرام - مجاني)</button>
+    <button type="button" class="btn-wa" id="openWaBtn">فتح واتساب مباشر (اختبار الرقم)</button>
+
+    <div class="status" id="status"></div>
+  </div>
+
+  <script>
+    // ضع رابط Cloudflare Worker الخاص بتليجرام هنا
+    const TG_WORKER_URL = "PUT_YOUR_CLOUDFLARE_WORKER_URL_HERE";
+    // ضع رقم واتساب بصيغة دولية بدون + للتجربة المباشرة فقط (مثال: 2010xxxxxxxx)
+    const WA_PHONE = "2010XXXXXXXX";
+
+    const blockedWords = ["رقمك", "واتس", "انستا", "تيك توك", "معاكسة", "حب", "حلوة", "جميل"];
+    const chips = document.querySelectorAll(".chip");
+    const noteEl = document.getElementById("note");
+    const locBtn = document.getElementById("locBtn");
+    const locStatus = document.getElementById("locStatus");
+    const sendTgBtn = document.getElementById("sendTgBtn");
+    const openWaBtn = document.getElementById("openWaBtn");
+    const statusEl = document.getElementById("status");
+
+    let selectedPreset = "";
+    let locationLink = "";
+
+    chips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        chips.forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        selectedPreset = chip.dataset.msg;
+        if (!noteEl.value.trim()) noteEl.value = selectedPreset;
+      });
+    });
+
+    locBtn.addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        locStatus.textContent = "المتصفح لا يدعم تحديد الموقع";
+        return;
+      }
+      locBtn.disabled = true;
+      locStatus.textContent = "جاري تحديد الموقع...";
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const { latitude, longitude } = pos.coords;
+          locationLink = `https://maps.google.com/?q=${latitude},${longitude}`;
+          locStatus.textContent = "تم إرفاق الموقع بنجاح";
+          locBtn.textContent = "تم الإرفاق";
+        },
+        () => {
+          locStatus.textContent = "تعذر الحصول على الموقع";
+          locBtn.disabled = false;
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    });
+
+    function hasBlockedWord(text) {
+      const lower = text.toLowerCase();
+      return blockedWords.some(w => lower.includes(w));
+    }
+
+    sendTgBtn.addEventListener("click", async () => {
+      const message = (noteEl.value || selectedPreset).trim();
+      if (!message) {
+        statusEl.style.color = "#f87171";
+        statusEl.textContent = "اختر تنبيهاً أو اكتب رسالة أولاً.";
+        return;
+      }
+      if (hasBlockedWord(message)) {
+        statusEl.style.color = "#f87171";
+        statusEl.textContent = "الرسالة غير متوافقة مع الغرض المخصص للتنبيهات.";
+        return;
+      }
+
+      sendTgBtn.disabled = true;
+      statusEl.style.color = "#9ca6b5";
+      statusEl.textContent = "جاري الإرسال...";
+
+      try {
+        const res = await fetch(TG_WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message, location: locationLink || null })
+        });
+        if (!res.ok) throw new Error("Failed");
+        statusEl.style.color = "#4ade80";
+        statusEl.textContent = "تم إرسال التنبيه بنجاح!";
+      } catch (e) {
+        statusEl.style.color = "#f87171";
+        statusEl.textContent = "تعذر الإرسال، تأكد من رابط الـ Worker.";
+      } finally {
+        sendTgBtn.disabled = false;
+      }
+    });
+
+    openWaBtn.addEventListener("click", () => {
+      const message = (noteEl.value || selectedPreset || "تنبيه بخصوص السيارة").trim();
+      if (hasBlockedWord(message)) {
+        statusEl.style.color = "#f87171";
+        statusEl.textContent = "الرسالة غير متوافقة مع الغرض المخصص للتنبيهات.";
+        return;
+      }
+      const fullText = `${message}${locationLink ? `\nالموقع: ${locationLink}` : ""}`;
+      const url = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(fullText)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
