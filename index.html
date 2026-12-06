@@ -3,175 +3,233 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تجربة تنبيه السيارة</title>
+  <title>تنبيه بخصوص السيارة</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0e1014;
-      color: #f3f5f8;
-      margin: 0;
-      padding: 18px;
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
-      align-items: center;
+    * {
+      box-sizing: border-box;
     }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #0b0d10;
+      color: #f3f4f6;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .card {
       width: 100%;
       max-width: 440px;
-      background: #171a21;
-      border: 1px solid #2a303c;
+      background-color: #14181f;
+      border: 1px solid #262c36;
       border-radius: 18px;
       padding: 22px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     }
+
     .badge {
       display: inline-block;
+      background-color: #1e2530;
+      color: #9ca3af;
       font-size: 12px;
-      color: #93c5fd;
-      background: rgba(59, 130, 246, 0.14);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      padding: 4px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
-    h1 { margin: 0 0 6px; font-size: 20px; }
-    .sub { margin: 0 0 18px; color: #9ca6b5; font-size: 13.5px; line-height: 1.5; }
-    .grid {
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #9ca3af;
+    }
+
+    .chips {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       margin-bottom: 14px;
     }
+
     .chip {
-      background: #202530;
-      color: #eef2f7;
-      border: 1px solid #323947;
+      background-color: #1b2029;
+      color: #e5e7eb;
+      border: 1px solid #2c3440;
       border-radius: 12px;
       padding: 12px 10px;
-      font-size: 13px;
+      font-size: 14px;
+      font-weight: 500;
       cursor: pointer;
-      text-align: right;
+      transition: 0.15s ease;
     }
+
+    .chip:hover {
+      border-color: #4b5563;
+    }
+
     .chip.active {
+      background-color: #232d3d;
       border-color: #3b82f6;
-      background: rgba(59, 130, 246, 0.2);
+      color: #ffffff;
     }
+
     textarea {
       width: 100%;
-      min-height: 85px;
-      background: #101318;
-      color: #fff;
-      border: 1px solid #2b313e;
+      min-height: 86px;
+      background-color: #101318;
+      color: #f9fafb;
+      border: 1px solid #2c3440;
       border-radius: 12px;
       padding: 12px;
       font-size: 14px;
+      font-family: inherit;
       resize: vertical;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-    .loc-row {
+
+    textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+
+    .loc-box {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: #1d222c;
-      border: 1px solid #2d3442;
+      background-color: #101318;
+      border: 1px solid #262c36;
       border-radius: 12px;
       padding: 10px 12px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       font-size: 13px;
+      color: #cbd5e1;
     }
+
     .loc-btn {
-      background: #2b3342;
-      color: #fff;
-      border: 1px solid #3d475c;
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 12px;
+      background-color: #232936;
+      color: #f9fafb;
+      border: 1px solid #374151;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 13px;
       cursor: pointer;
+      white-space: nowrap;
     }
-    .btn-primary {
-      width: 100%;
-      background: #2563eb;
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 13px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 10px;
+
+    .loc-btn:hover {
+      background-color: #2d3546;
     }
+
     .btn-wa {
       width: 100%;
-      background: #15803d;
-      color: #fff;
+      padding: 13px 16px;
       border: none;
       border-radius: 12px;
-      padding: 12px;
-      font-size: 14px;
-      font-weight: 700;
+      background-color: #16a34a;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
       cursor: pointer;
+      transition: 0.15s ease;
     }
+
+    .btn-wa:hover {
+      background-color: #15803d;
+    }
+
+    .btn-sms {
+      width: 100%;
+      padding: 13px 16px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 12px;
+      background-color: #d97706;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn-sms:hover {
+      background-color: #b45309;
+    }
+
     .status {
       margin-top: 12px;
       font-size: 13px;
       min-height: 20px;
-      line-height: 1.4;
+      text-align: center;
+      color: #9ca3af;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <span class="badge">نسخة تجريبية • خصوصية واختبار سريع</span>
+  <main class="card">
+    <div class="badge">خصوصية وأمان • إشعار سريع</div>
     <h1>تنبيه بخصوص السيارة</h1>
-    <p class="sub">اختر سبب التواصل أو اكتب رسالة وجرب الإرسال عبر تليجرام (مجهول) أو واتساب مباشر.</p>
+    <p class="subtitle">اختر سبب التنبيه أو اكتب رسالة قصيرة، ثم أرسل عبر واتساب أو رسالة SMS.</p>
 
-    <div class="grid">
-      <button type="button" class="chip" data-msg="السيارة متوقفة في مكان يعيق الحركة">🚗 قافل الطريق</button>
-      <button type="button" class="chip" data-msg="أنوار السيارة أو الفلاشر ما زالت تعمل">💡 النور شغال</button>
-      <button type="button" class="chip" data-msg="الزجاج أو أحد الأبواب مفتوح">🪟 زجاج/باب مفتوح</button>
-      <button type="button" class="chip" data-msg="يوجد ملاحظة أو احتكاك بسيط بخصوص السيارة">⚠️ ملاحظة طارئة</button>
+    <div class="chips">
+      <button type="button" class="chip" data-msg="السلام عليكم، السيارة قافلة الطريق وبيحتاج حد يحركها.">🚗 قافل الطريق</button>
+      <button type="button" class="chip" data-msg="السلام عليكم، أنوار السيارة ما زالت مضاءة.">💡 النور شغال</button>
+      <button type="button" class="chip" data-msg="السلام عليكم، يوجد زجاج أو باب في السيارة مفتوح.">🪟 زجاج / باب مفتوح</button>
+      <button type="button" class="chip" data-msg="السلام عليكم، توجد ملاحظة طارئة بخصوص السيارة.">⚠️ ملاحظة طارئة</button>
     </div>
 
-    <textarea id="note" maxlength="250" placeholder="اكتب رسالتك هنا (اختياري)..."></textarea>
+    <textarea id="note" placeholder="اكتب رسالتك هنا (اختياري)..."></textarea>
 
-    <div class="loc-row">
+    <div class="loc-box">
       <span id="locStatus">الموقع الجغرافي: غير مرفق</span>
-      <button type="button" class="loc-btn" id="locBtn">إرفاق الموقع</button>
+      <button type="button" id="locBtn" class="loc-btn">إرفاق الموقع</button>
     </div>
 
-    <button type="button" class="btn-primary" id="sendTgBtn">إرسال إشعار فوري (تليجرام - مجاني)</button>
-    <button type="button" class="btn-wa" id="openWaBtn">فتح واتساب مباشر (اختبار الرقم)</button>
+    <button type="button" id="openWaBtn" class="btn-wa">إرسال عبر واتساب مباشر</button>
+    <button type="button" id="openSmsBtn" class="btn-sms">إرسال رسالة SMS</button>
 
-    <div class="status" id="status"></div>
-  </div>
+    <div id="status" class="status"></div>
+  </main>
 
   <script>
-    // ضع رابط Cloudflare Worker الخاص بتليجرام هنا
-    const TG_WORKER_URL = "PUT_YOUR_CLOUDFLARE_WORKER_URL_HERE";
-    // ضع رقم واتساب بصيغة دولية بدون + للتجربة المباشرة فقط (مثال: 2010xxxxxxxx)
     const WA_PHONE = "201112256332";
+    const SMS_PHONE = WA_PHONE;
 
-    const blockedWords = ["رقمك", "واتس", "انستا", "تيك توك", "معاكسة", "حب", "حلوة", "جميل"];
+    const BLOCKED_WORDS = ["واتس", "انستا", "تيك توك", "قزازة", "شريطك"];
+
     const chips = document.querySelectorAll(".chip");
     const noteEl = document.getElementById("note");
     const locBtn = document.getElementById("locBtn");
     const locStatus = document.getElementById("locStatus");
-    const sendTgBtn = document.getElementById("sendTgBtn");
     const openWaBtn = document.getElementById("openWaBtn");
+    const openSmsBtn = document.getElementById("openSmsBtn");
     const statusEl = document.getElementById("status");
 
     let selectedPreset = "";
     let locationLink = "";
 
-    chips.forEach(chip => {
+    function hasBlockedWord(text) {
+      const normalized = (text || "").toLowerCase();
+      return BLOCKED_WORDS.some((word) => normalized.includes(word.toLowerCase()));
+    }
+
+    chips.forEach((chip) => {
       chip.addEventListener("click", () => {
-        chips.forEach(c => c.classList.remove("active"));
+        chips.forEach((c) => c.classList.remove("active"));
         chip.classList.add("active");
-        selectedPreset = chip.dataset.msg;
-        if (!noteEl.value.trim()) noteEl.value = selectedPreset;
+        selectedPreset = chip.getAttribute("data-msg") || "";
+        statusEl.style.color = "#9ca3af";
+        statusEl.textContent = "تم اختيار التنبيه.";
       });
     });
 
@@ -180,72 +238,52 @@
         locStatus.textContent = "المتصفح لا يدعم تحديد الموقع";
         return;
       }
-      locBtn.disabled = true;
+
       locStatus.textContent = "جاري تحديد الموقع...";
       navigator.geolocation.getCurrentPosition(
-        pos => {
-          const { latitude, longitude } = pos.coords;
-          locationLink = `https://maps.google.com/?q=${latitude},${longitude}`;
-          locStatus.textContent = "تم إرفاق الموقع بنجاح";
-          locBtn.textContent = "تم الإرفاق";
+        (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          locationLink = `https://maps.google.com/?q=${lat},${lng}`;
+          locStatus.textContent = "الموقع الجغرافي: تم الإرفاق";
         },
         () => {
-          locStatus.textContent = "تعذر الحصول على الموقع";
-          locBtn.disabled = false;
+          locStatus.textContent = "تعذر الوصول للموقع (تحقق من الصلاحية)";
         },
-        { enableHighAccuracy: true, timeout: 8000 }
+        { enableHighAccuracy: true, timeout: 10000 }
       );
     });
 
-    function hasBlockedWord(text) {
-      const lower = text.toLowerCase();
-      return blockedWords.some(w => lower.includes(w));
+    function buildMessage() {
+      const customNote = noteEl.value.trim();
+      const message = customNote || selectedPreset || "السلام عليكم، يوجد تنبيه بخصوص السيارة.";
+
+      if (hasBlockedWord(message)) {
+        statusEl.style.color = "#f87171";
+        statusEl.textContent = "الرسالة تحتوي على كلمات غير مسموحة.";
+        return null;
+      }
+
+      const locSuffix = locationLink ? `\nالموقع: ${locationLink}` : "";
+      return `${message}${locSuffix}`;
     }
 
-    sendTgBtn.addEventListener("click", async () => {
-      const message = (noteEl.value || selectedPreset).trim();
-      if (!message) {
-        statusEl.style.color = "#f87171";
-        statusEl.textContent = "اختر تنبيهاً أو اكتب رسالة أولاً.";
-        return;
-      }
-      if (hasBlockedWord(message)) {
-        statusEl.style.color = "#f87171";
-        statusEl.textContent = "الرسالة غير متوافقة مع الغرض المخصص للتنبيهات.";
-        return;
-      }
+    openWaBtn.addEventListener("click", () => {
+      const fullText = buildMessage();
+      if (!fullText) return;
 
-      sendTgBtn.disabled = true;
-      statusEl.style.color = "#9ca6b5";
-      statusEl.textContent = "جاري الإرسال...";
-
-      try {
-        const res = await fetch(TG_WORKER_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message, location: locationLink || null })
-        });
-        if (!res.ok) throw new Error("Failed");
-        statusEl.style.color = "#4ade80";
-        statusEl.textContent = "تم إرسال التنبيه بنجاح!";
-      } catch (e) {
-        statusEl.style.color = "#f87171";
-        statusEl.textContent = "تعذر الإرسال، تأكد من رابط الـ Worker.";
-      } finally {
-        sendTgBtn.disabled = false;
-      }
+      const waUrl = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(fullText)}`;
+      window.location.href = waUrl;
     });
 
-    openWaBtn.addEventListener("click", () => {
-      const message = (noteEl.value || selectedPreset || "تنبيه بخصوص السيارة").trim();
-      if (hasBlockedWord(message)) {
-        statusEl.style.color = "#f87171";
-        statusEl.textContent = "الرسالة غير متوافقة مع الغرض المخصص للتنبيهات.";
-        return;
-      }
-      const fullText = `${message}${locationLink ? `\nالموقع: ${locationLink}` : ""}`;
-      const url = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(fullText)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
+    openSmsBtn.addEventListener("click", () => {
+      const fullText = buildMessage();
+      if (!fullText) return;
+
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      const separator = isIOS ? "&" : "?";
+      const smsUrl = `sms:${SMS_PHONE}${separator}body=${encodeURIComponent(fullText)}`;
+      window.location.href = smsUrl;
     });
   </script>
 </body>
